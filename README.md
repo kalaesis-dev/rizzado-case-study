@@ -46,7 +46,7 @@ The landing page is built with Next.js, compiled to static files and served from
 ## Three problems worth describing
 
 ### 1. An AI scanner you can trust
-Users photograph a product label and Rizzado says whether it fits their hair. A model that sounds confident but is wrong is worse than no answer. So I built a **hand-labeled golden set** of real scans, with labels set blind before each run and a **held-out test split** that is the only number I report. Every change to the scanner is measured against it.
+Users photograph a product label and Rizzado says whether it fits their hair. A model that sounds confident but is wrong is worse than no answer. So I built a **hand-labeled golden set** of real scans, labeled blind before each run, plus **sealed reserve sets** kept apart for honest measurement. The first time I opened a 31-product reserve, ingredient-class detection scored **93.5% precision and 85.3% recall**. Once a reserve has been used to fix something, I report its later numbers as regression checks, not as accuracy.
 
 ### 2. A deterministic engine around the AI
 The routine comes from a **deterministic engine**; the model is used only where language or images need interpreting. Answers stay reproducible, and they can be tested.
